@@ -17,7 +17,6 @@ class ImageButton extends StatelessWidget {
     this.iconSize = kDefaultIconSize,
     this.fillColor,
     this.onImagePickCallback,
-    this.imagePickImpl,
     this.filePickImpl,
     this.webImagePickImpl,
     Key? key,
@@ -31,8 +30,6 @@ class ImageButton extends StatelessWidget {
   final QuillController controller;
 
   final OnImagePickCallback? onImagePickCallback;
-
-  final ImagePickImpl? imagePickImpl;
 
   final WebImagePickImpl? webImagePickImpl;
 
@@ -60,22 +57,18 @@ class ImageButton extends StatelessWidget {
     final length = controller.selection.extentOffset - index;
 
     String? imageUrl;
-    if (imagePickImpl != null) {
-      imageUrl = await imagePickImpl!(imageSource);
+    if (kIsWeb) {
+      assert(
+          webImagePickImpl != null,
+          'Please provide webImagePickImpl for Web '
+          '(check out example directory for how to do it)');
+      imageUrl = await webImagePickImpl!(onImagePickCallback!);
+    } else if (Platform.isAndroid || Platform.isIOS) {
+      imageUrl = await _pickImage(imageSource, onImagePickCallback!);
     } else {
-      if (kIsWeb) {
-        assert(
-            webImagePickImpl != null,
-            'Please provide webImagePickImpl for Web '
-            '(check out example directory for how to do it)');
-        imageUrl = await webImagePickImpl!(onImagePickCallback!);
-      } else if (Platform.isAndroid || Platform.isIOS) {
-        imageUrl = await _pickImage(imageSource, onImagePickCallback!);
-      } else {
-        assert(filePickImpl != null, 'Desktop must provide filePickImpl');
-        imageUrl = await _pickImageDesktop(
-            context, filePickImpl!, onImagePickCallback!);
-      }
+      assert(filePickImpl != null, 'Desktop must provide filePickImpl');
+      imageUrl =
+          await _pickImageDesktop(context, filePickImpl!, onImagePickCallback!);
     }
 
     if (imageUrl != null) {
