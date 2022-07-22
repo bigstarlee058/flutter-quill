@@ -65,9 +65,6 @@ class _QuillFontSizeButtonState extends State<QuillFontSizeButton> {
   }
 
   void _didChangeEditingValue() {
-    if (widget.attribute.key != Attribute.size.key) {
-      return;
-    }
     final attribute = _selectionStyle.attributes[widget.attribute.key];
     if (attribute == null) {
       setState(() => _currentValue = _defaultDisplayText);
