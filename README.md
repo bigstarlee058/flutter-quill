@@ -29,6 +29,8 @@ Demo App: https://bulletjournal.us/home/index.html
 
 Pub: https://pub.dev/packages/flutter_quill
 
+[简体中文文档](./doc_cn.md)
+
 ## Usage
 
 See the `example` directory for a minimal example of how to use FlutterQuill.  You typically just need to instantiate a controller:
@@ -151,7 +153,7 @@ QuillToolbar.basic(
             }
         ),
     ]
-```                             
+```
 
 ### Custom Size Image for Mobile
 
