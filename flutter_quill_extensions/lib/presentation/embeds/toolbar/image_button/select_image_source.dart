@@ -32,7 +32,7 @@ class SelectImageSourceDialog extends StatelessWidget {
             ListTile(
               title: const Text('Link'),
               subtitle: const Text(
-                'Paste a photo using https link',
+                'Paste a photo using a link',
               ),
               leading: const Icon(Icons.link),
               onTap: () => Navigator.of(context).pop(InsertImageSource.link),
