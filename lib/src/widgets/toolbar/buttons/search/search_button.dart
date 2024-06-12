@@ -22,6 +22,8 @@ class QuillToolbarSearchButton extends StatelessWidget {
     return _controller;
   }
 
+  // TODO: The logic is common and can be extracted
+
   double _iconSize(BuildContext context) {
     final baseFontSize = baseButtonExtraOptions(context)?.iconSize;
     final iconSize = options.iconSize;
@@ -94,17 +96,11 @@ class QuillToolbarSearchButton extends StatelessWidget {
       );
     }
 
-    // final theme = Theme.of(context);
-
-    // final iconColor =
-    //     iconTheme?.iconUnselectedFillColor ?? theme.iconTheme.color;
-
     return QuillToolbarIconButton(
       tooltip: tooltip,
       icon: Icon(
         iconData,
         size: iconSize * iconButtonFactor,
-        // color: iconColor,
       ),
       isSelected: false,
       onPressed: () => _sharedOnPressed(context),
